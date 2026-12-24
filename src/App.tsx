@@ -58,6 +58,7 @@ export default function App() {
 
   useEffect(() => {
     if (!joined || !roomKey || !supabase) return;
+    const client = supabase;
 
     const channel = supabase
       .channel(`room:${roomId}`)
@@ -108,7 +109,7 @@ export default function App() {
       .subscribe();
 
     return () => {
-      supabase.removeChannel(channel);
+      client.removeChannel(channel);
     };
   }, [joined, roomKey, roomId, myPubKey]);
 
@@ -284,3 +285,4 @@ export default function App() {
     </div>
   );
 }
+
